@@ -8,10 +8,19 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
   <main class="app">
     <section class="calculator" aria-label="Standard Calculator">
       <header class="calc-header">
-        <span class="calc-title">Calculator</span>
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="calc-title">Calculator</span>
+        </div>
         <button
           type="button"
           id="theme-toggle"
@@ -19,18 +28,21 @@
           aria-label="Toggle light and dark theme"
           title="Toggle theme"
         >
-          <span class="theme-icon" aria-hidden="true">☀</span>
+          <span class="theme-icon" aria-hidden="true"></span>
         </button>
       </header>
 
       <div class="display" role="region" aria-label="Calculator display">
-        <div id="expression" class="expression" aria-live="off">&nbsp;</div>
+        <div class="display-meta">
+          <span class="display-label">Expression</span>
+          <div id="expression" class="expression" aria-live="off">&nbsp;</div>
+        </div>
         <output id="result" class="result" aria-live="polite">0</output>
       </div>
 
       <div class="keypad" role="group" aria-label="Calculator keypad">
-        <button type="button" class="btn btn-utility" data-action="clear" id="clear-btn" aria-label="All Clear">AC</button>
-        <button type="button" class="btn btn-utility" data-action="toggle-sign" aria-label="Toggle positive or negative">+/-</button>
+        <button type="button" class="btn btn-utility btn-clear" data-action="clear" id="clear-btn" aria-label="All Clear">AC</button>
+        <button type="button" class="btn btn-utility" data-action="backspace" aria-label="Backspace">⌫</button>
         <button type="button" class="btn btn-utility" data-action="percent" aria-label="Percent">%</button>
         <button type="button" class="btn btn-operator" data-operator="/" aria-label="Divide">÷</button>
 
@@ -49,7 +61,8 @@
         <button type="button" class="btn btn-digit" data-digit="3">3</button>
         <button type="button" class="btn btn-operator" data-operator="+" aria-label="Add">+</button>
 
-        <button type="button" class="btn btn-digit btn-zero" data-digit="0">0</button>
+        <button type="button" class="btn btn-utility" data-action="toggle-sign" aria-label="Toggle positive or negative">+/−</button>
+        <button type="button" class="btn btn-digit" data-digit="0">0</button>
         <button type="button" class="btn btn-digit" data-action="decimal" aria-label="Decimal point">.</button>
         <button type="button" class="btn btn-equals" data-action="equals" aria-label="Equals">=</button>
       </div>
